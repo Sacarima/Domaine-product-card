@@ -1,0 +1,107 @@
+{% liquid
+  assign card_price = 2000
+  assign card_compare_at_price = 2950
+
+  if product
+    if product.price != blank
+      assign card_price = product.price
+    endif
+
+    if product.compare_at_price != blank
+      assign card_compare_at_price = product.compare_at_price
+    endif
+  endif
+
+  assign is_on_sale = false
+
+  if card_compare_at_price > card_price
+    assign is_on_sale = true
+  endif
+%}
+
+<article class="mx-auto w-full max-w-[360px]" data-domaine-product-card>
+  <div class="relative aspect-square overflow-hidden rounded-md border border-neutral-200 bg-white text-center">
+    {% if is_on_sale  %}
+      <span class="absolute left-9 top-11 z-10 rounded-full border border-red-500 bg-white px-5 py-2 text-[16px] font-regular leading-none text-red-500">
+        On Sale!
+      </span>
+    {% endif %}
+
+    <img
+      src="{{ 'green-primary.jpg' | asset_url }}"
+      alt="Plain green T-shirt"
+      class="h-full w-full object-contain px-8 py-7"
+      width="280"
+      height="280"
+      loading="lazy"
+      data-product-card-image
+    >
+  </div>
+
+  <div class="mt-2.5 flex items-center gap-2.5" aria-label="Available colors">
+    <button
+      type="button"
+      class="block h-6 w-6 rounded-full border-0 bg-orange-500 p-0 ring-1 ring-neutral-900"
+      aria-label="Orange"
+      aria-pressed="true"
+      data-primary-image="{{ 'orange-primary.jpg' | asset_url }}"
+      data-secondary-image="{{ 'orange-secondary.jpg' | asset_url }}"
+    ></button>
+
+    <button
+      type="button"
+      class="block h-6 w-6 rounded-full border-0 bg-blue-600 p-0"
+      aria-label="Blue"
+      aria-pressed="false"
+      data-primary-image="{{ 'blue-primary.jpg' | asset_url }}"
+      data-secondary-image="{{ 'blue-secondary.jpg' | asset_url }}"
+    ></button>
+
+    <button
+      type="button"
+      class="block h-6 w-6 rounded-full border-0 bg-green-600 p-0"
+      aria-label="Green"
+      aria-pressed="false"
+      data-primary-image="{{ 'green-primary.jpg' | asset_url }}"
+      data-secondary-image="{{ 'green-secondary.jpg' | asset_url }}"
+    ></button>
+
+    <button
+      type="button"
+      class="block h-6 w-6 rounded-full border-0 bg-yellow-300 p-0"
+      aria-label="Yellow"
+      aria-pressed="false"
+      data-primary-image="{{ 'yellow-primary.jpg' | asset_url }}"
+      data-secondary-image="{{ 'yellow-secondary.jpg' | asset_url }}"
+    ></button>
+
+    <button
+      type="button"
+      class="block h-6 w-6 rounded-full border-0 bg-pink-200 p-0"
+      aria-label="Pink"
+      aria-pressed="false"
+      data-primary-image="{{ 'pink-primary.jpg' | asset_url }}"
+      data-secondary-image="{{ 'pink-secondary.jpg' | asset_url }}"
+    ></button>
+
+    <button
+      type="button"
+      class="block h-6 w-6 rounded-full border-0 bg-slate-900 p-0"
+      aria-label="Navy"
+      aria-pressed="false"
+      data-primary-image="{{ 'navy-primary.jpg' | asset_url }}"
+      data-secondary-image="{{ 'navy-secondary.jpg' | asset_url }}"
+    ></button>
+  </div>
+
+  <div class="mt-2 leading-tight">
+    <p class="text6 text-neutral-600">Good Brand Company</p>
+    <h3 class="mt-0.5  font-semibold !text-blue-900">Plain T-shirt</h3>
+        {% if is_on_sale %}
+        <s class="text-neutral-500">{{ card_compare_at_price | money }}</s>
+        <span class="font-medium text-red-500">{{ card_price | money }}</span>
+      {% else %}
+        <span>{{ card_price | money }}</span>
+      {% endif %}
+  </div>
+</article>

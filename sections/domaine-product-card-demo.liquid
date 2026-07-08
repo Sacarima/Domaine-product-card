@@ -1,0 +1,21 @@
+<section class="bg-white px-6 py-12">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="mb-8 text-2xl font-medium text-neutral-900 text-center">
+      Domaine Product Card
+    </h2>
+
+    {% render 'domaine-product-card' %}
+  </div>
+</section>
+<script src="{{ 'domaine-product-card.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Domaine product card demo",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Domaine product card demo"
+    }
+  ]
+}
+{% endschema %}
